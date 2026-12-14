@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دار الكراميل والشكولاتة | مخبوزات وشوكولاتات وبسكويتات طازجة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0E0C0A;
+      --bg-charcoal: #171310;
+      --surface-dark: #211B16;
+      --surface-warm: #2A211A;
+      --gold-warm: #D9A760;
+      --gold-soft: #EBC58E;
+      --caramel-deep: #8C5828;
+      --cream-text: #F7F1E8;
+      --muted-text: #C9B9A6;
+      --border-warm: rgba(217, 167, 96, 0.22);
+      --accent-green: #2ECC71;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--cream-text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* شريط التنقل */
+    header {
+      background: rgba(14, 12, 10, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-warm);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 14px 20px;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--cream-text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-warm), var(--caramel-deep));
+      color: #120E0B;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted-text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold-warm));
+      color: #140F0B;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream-text);
+      border: 1px solid var(--border-warm);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(217, 167, 96, 0.14);
+    }
+
+    /* الهيرو الرئيسي بإضاءة دافئة */
+    .hero-wrap {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .hero-banner {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 430px;
+      display: flex;
+      align-items: flex-end;
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.62) contrast(1.06);
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 36px 28px 28px;
+      background: linear-gradient(180deg, rgba(14, 12, 10, 0.08) 0%, rgba(14, 12, 10, 0.78) 52%, rgba(14, 12, 10, 0.96) 100%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 167, 96, 0.18);
+      border: 1px solid rgba(217, 167, 96, 0.45);
+      color: var(--gold-soft);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 10px;
+      color: #FFFDF9;
+    }
+
+    .hero-banner h1 span {
+      color: var(--gold-soft);
+    }
+
+    .hero-banner p {
+      max-width: 580px;
+      color: var(--muted-text);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 3 كروت سريعة أسفل الهيرو */
+    .quick-strip {
+      max-width: 1180px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .quick-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quick-card {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-warm);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .quick-card strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--cream-text);
+      margin-bottom: 3px;
+    }
+
+    .quick-card span {
+      font-size: 0.86rem;
+      color: var(--muted-text);
+    }
+
+    .quick-num {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+      background: rgba(217, 167, 96, 0.12);
+      padding: 8px 14px;
+      border-radius: 14px;
+      white-space: nowrap;
+    }
+
+    /* الأقسام العامة */
+    section {
+      max-width: 1180px;
+      margin: 48px auto;
+      padding: 0 16px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 900;
+      color: var(--cream-text);
+    }
+
+    .section-title span {
+      color: var(--gold-soft);
+    }
+
+    .section-sub {
+      color: var(--muted-text);
+      font-size: 0.95rem;
+      max-width: 540px;
+    }
+
+    /* تبويب وفلاتر المنتجات */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--surface-dark);
+      color: var(--muted-text);
+      border: 1px solid var(--border-warm);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--gold-warm);
+      color: #140F0B;
+      border-color: var(--gold-warm);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .prod-card {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-warm);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .prod-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-soft);
+    }
+
+    .prod-img {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+    }
+
+    .prod-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prod-cat-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(14, 12, 10, 0.84);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-warm);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .prod-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .prod-body h3 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--cream-text);
+    }
+
+    .prod-body p {
+      font-size: 0.88rem;
+      color: var(--muted-text);
+    }
+
+    .prod-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(217, 167, 96, 0.18);
+    }
+
+    .prod-price {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+    }
+
+    .prod-weight {
+      font-size: 0.8rem;
+      color: var(--muted-text);
+      font-weight: 700;
+    }
+
+    /* البوكسات والباقات الخاصة */
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .boxes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .box-card {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-warm);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .box-card.featured {
+      background: linear-gradient(160deg, #2D2116 0%, #19130E 100%);
+      border-color: var(--gold-warm);
+      box-shadow: 0 14px 32px rgba(217, 167, 96, 0.12);
+    }
+
+    .box-title {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--cream-text);
+    }
+
+    .box-price {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+    }
+
+    .box-items {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted-text);
+      margin-bottom: 8px;
+    }
+
+    .box-items li::before {
+      content: "• ";
+      color: var(--gold-soft);
+      font-weight: 900;
+    }
+
+    /* جودة المكونات والمزايا */
+    .quality-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .quality-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quality-card {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-warm);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .quality-num {
+      display: inline-block;
+      color: var(--gold-soft);
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .quality-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--cream-text);
+      margin-bottom: 6px;
+    }
+
+    .quality-card p {
+      font-size: 0.89rem;
+      color: var(--muted-text);
+    }
+
+    /* الأسئلة الشائعة (3 أسئلة) */
+    .faq-wrap {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-box {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 16px 20px;
+      text-align: right;
+      color: var(--cream-text);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-sign {
+      color: var(--gold-soft);
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .faq-content {
+      display: none;
+      padding: 0 20px 16px;
+      color: var(--muted-text);
+      font-size: 0.92rem;
+      border-top: 1px dashed rgba(217, 167, 96, 0.16);
+      padding-top: 12px;
+    }
+
+    .faq-box.open .faq-content {
+      display: block;
+    }
+
+    /* نموذج الطلب التفاعلي */
+    .order-panel {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-warm);
+      border-radius: 24px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .order-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--cream-text);
+      margin-bottom: 6px;
+    }
+
+    .input-group input, .input-group select, .input-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(217, 167, 96, 0.28);
+      background: #130F0C;
+      color: var(--cream-text);
+      font-size: 0.92rem;
+    }
+
+    .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+      outline: none;
+      border-color: var(--gold-soft);
+    }
+
+    .receipt-box {
+      background: linear-gradient(160deg, #271E15, #18120D);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .receipt-box h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+
+    .receipt-text {
+      background: #110D0A;
+      border: 1px solid rgba(217, 167, 96, 0.2);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+      color: var(--cream-text);
+      white-space: pre-line;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .msg-status {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-warm);
+      background: #0A0807;
+      padding: 22px 16px;
+      margin-top: 52px;
+      color: var(--muted-text);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="brand-mark">C</span>
+        <span>دار الكراميل والشكولاتة</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#menu">الأصناف</a>
+        <a href="#boxes">البوكسات</a>
+        <a href="#quality">الجودة</a>
+        <a href="#faq">الأسئلة</a>
+        <a href="#order">اطلب الآن</a>
+      </nav>
+      <a href="#order" class="btn-gold">احجز بوكس اليوم</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- الهيرو الرئيسي -->
+    <div class="hero-wrap">
+      <div class="hero-banner">
+        <img
+          src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1300&q=80"
+          alt="مخبوزات وشوكولاتات وبسكويتات طازجة" />
+        <div class="hero-overlay">
+          <span class="hero-badge">خَبز يومي طازج • شوكولاتة فاخرة • بسكويتات</span>
+          <h1>دفء المخبوزات الطازجة مع <span>فخامة الشوكولاتة</span></h1>
+          <p>تشكيلة يومية من الكرواسون والمخبوزات الهشّة، علب الشوكولاتة والبسكويتات المخبوزة بعناية لتناسب ضيافتك وهداياك اليومية.</p>
+          <div class="hero-cta-row">
+            <a href="#order" class="btn-gold">اطلب بوكس ضيافة</a>
+            <a href="#menu" class="btn-outline">تصفح الأصناف والأسعار</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 كروت سريعة أسفل الهيرو -->
+    <div class="quick-strip">
+      <div class="quick-card">
+        <div>
+          <strong>مخبوزات صباحية طازجة</strong>
+          <span>تُخبز يومياً بزبدة طبيعية</span>
+        </div>
+        <div class="quick-num">08:00 ص</div>
+      </div>
+      <div class="quick-card">
+        <div>
+          <strong>أصناف متنوعة بالفرع</strong>
+          <span>شوكولاتات، بسكويتات، ومعجنات</span>
+        </div>
+        <div class="quick-num">+35 صنف</div>
+      </div>
+      <div class="quick-card">
+        <div>
+          <strong>بوكسات هدايا جاهزة</strong>
+          <span>تغليف أنيق للمناسبات والجمعات</span>
+        </div>
+        <div class="quick-num">24 قطعة</div>
+      </div>
+    </div>
+
+    <!-- قسم الأصناف والمنتجات -->
+    <section id="menu">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">تشكيلة <span>الأصناف المميزة</span></h2>
+          <p class="section-sub">اختاري القسم اللي تحبي تستعرضيه: مخبوزات، شوكولاتات، أو بسكويتات.</p>
+        </div>
+      </div>
+
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-cat="all">الكل (6)</button>
+        <button type="button" class="tab-btn" data-cat="bakery">مخبوزات ومعجنات</button>
+        <button type="button" class="tab-btn" data-cat="chocolate">شوكولاتات وهدايا</button>
+        <button type="button" class="tab-btn" data-cat="biscuits">بسكويتات وكوكيز</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- مخبوزات -->
+        <article class="prod-card" data-cat="bakery">
+          <div class="prod-img">
+            <span class="prod-cat-tag">مخبوزات</span>
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80" alt="مخبوزات وكرواسون طازج" />
+          </div>
+          <div class="prod-body">
+            <h3>بوكس كرواسون بالزبدة واللوز</h3>
+            <p>طبقات هشّة مقرمشة من الخارج وطريّة من الداخل مع حشوة لوز محمص وكراميل خفيف.</p>
+            <div class="prod-footer">
+              <span class="prod-price">240 ج.م</span>
+              <span class="prod-weight">6 قطع طازجة</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="bakery">
+          <div class="prod-img">
+            <span class="prod-cat-tag">مخبوزات</span>
+            <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=900&q=80" alt="معجنات وفطائر مخبوزة" />
+          </div>
+          <div class="prod-body">
+            <h3>تشكيلة فطائر ومعجنات الصباح</h3>
+            <p>مزيج من المعجنات المالحة والحلوة المحضّرة صباحاً لتقديمها مع القهوة أو الشاي.</p>
+            <div class="prod-footer">
+              <span class="prod-price">290 ج.م</span>
+              <span class="prod-weight">8 قطع متنوعة</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- شوكولاتات -->
+        <article class="prod-card" data-cat="chocolate">
+          <div class="prod-img">
+            <span class="prod-cat-tag">شوكولاتات</span>
+            <img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=900&q=80" alt="شوكولاتات وبونبوني فاخر" />
+          </div>
+          <div class="prod-body">
+            <h3>علبة شوكولاتة وبونبوني محشوة</h3>
+            <p>قطع شوكولاتة داكنة وحليب بحشوات البندق، الكراميل المملح، والبرالين الفاخر.</p>
+            <div class="prod-footer">
+              <span class="prod-price">460 ج.م</span>
+              <span class="prod-weight">500 جم (24 قطعة)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="chocolate">
+          <div class="prod-img">
+            <span class="prod-cat-tag">شوكولاتات</span>
+            <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=900&q=80" alt="ترافل الشوكولاتة بالكاكاو" />
+          </div>
+          <div class="prod-body">
+            <h3>ترافل شوكولاتة بالكاكاو الخام</h3>
+            <p>كرات ترافل غنية بقوام ناعم ومغطاة بطبقة كاكاو غير محلى لتوازن مثالي في الطعم.</p>
+            <div class="prod-footer">
+              <span class="prod-price">350 ج.م</span>
+              <span class="prod-weight">350 جم</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- بسكويتات -->
+        <article class="prod-card" data-cat="biscuits">
+          <div class="prod-img">
+            <span class="prod-cat-tag">بسكويتات</span>
+            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80" alt="كوكيز ورقائق الشوكولاتة" />
+          </div>
+          <div class="prod-body">
+            <h3>كوكيز رقائق الشوكولاتة والبندق</h3>
+            <p>كوكيز بحواف مقرمشة وقلب طري غني بقطع الشوكولاتة وبندق محمص كامل.</p>
+            <div class="prod-footer">
+              <span class="prod-price">210 ج.م</span>
+              <span class="prod-weight">6 قطع كبيرة</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="biscuits">
+          <div class="prod-img">
+            <span class="prod-cat-tag">بسكويتات</span>
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80" alt="بسكويت الزبدة للضيافة" />
+          </div>
+          <div class="prod-body">
+            <h3>بسكويت زبدة للضيافة والمناسبات</h3>
+            <p>بسكويت خفيف متماسك بنكهة الزبدة الأصيلة والفانيليا، مثالي للعائلات والزيارات.</p>
+            <div class="prod-footer">
+              <span class="prod-price">275 ج.م</span>
+              <span class="prod-weight">600 جم</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- البوكسات والباقات -->
+    <section id="boxes">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">بوكسات <span>الضيافة والهدايا</span></h2>
+          <p class="section-sub">باقات جاهزة تجمع بين المخبوزات، البسكويتات، والشوكولاتة بأسعار موفرة.</p>
+        </div>
+      </div>
+
+      <div class="boxes-grid">
+        <div class="box-card">
+          <div class="box-title">بوكس الفطور والقهوة</div>
+          <div class="box-price">380 ج.م</div>
+          <ul class="box-items">
+            <li>4 قطع كرواسون بالزبدة</li>
+            <li>6 قطع بسكويت زبدة وكوكيز</li>
+            <li>مناسب للجلسات الصباحية والمكاتب</li>
+          </ul>
+          <a href="#order" class="btn-outline" style="margin-top:auto;">اطلب هذا البوكس</a>
+        </div>
+
+        <div class="box-card featured">
+          <div class="box-title">بوكس الدار الملكي (الأكثر طلباً)</div>
+          <div class="box-price">690 ج.م</div>
+          <ul class="box-items">
+            <li>16 قطعة شوكولاتة وبونبوني متنوعة</li>
+            <li>12 قطعة بسكويت وكوكيز فاخر</li>
+            <li>علبة هدايا بتغليف ذهبي أنيق</li>
+          </ul>
+          <a href="#order" class="btn-gold" style="margin-top:auto;">احجز البوكس الملكي</a>
+        </div>
+
+        <div class="box-card">
+          <div class="box-title">بوكس العائلة والمناسبات</div>
+          <div class="box-price">920 ج.م</div>
+          <ul class="box-items">
+            <li>تشكيلة كبيرة من المخبوزات والبسكويت</li>
+            <li>24 قطعة شوكولاتة مشكلة</li>
+            <li>إمكانية إضافة كارت تهنئة مخصص</li>
+          </ul>
+          <a href="#order" class="btn-outline" style="margin-top:auto;">اطلب للمناسبة</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- جودة المكونات -->
+    <section id="quality">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">معايير <span>الجودة والطعم</span></h2>
+          <p class="section-sub">نهتم بكل تفصيلة من اختيار الخامات وحتى وصول الطلب إليك.</p>
+        </div>
+      </div>
+
+      <div class="quality-grid">
+        <div class="quality-card">
+          <span class="quality-num">01</span>
+          <h3>خَبز يومي مستمر</h3>
+          <p>نحضّر المخبوزات والبسكويتات بدفعات منتظمة لضمان النضارة والقوام المضبوط.</p>
+        </div>
+        <div class="quality-card">
+          <span class="quality-num">02</span>
+          <h3>مكونات مختارة بعناية</h3>
+          <p>نعتمد على زبدة طبيعية وشوكولاتة ومكسرات مختارة دون إضافات صناعية ثقيلة.</p>
+        </div>
+        <div class="quality-card">
+          <span class="quality-num">03</span>
+          <h3>تغليف يحفظ الجودة والشكل</h3>
+          <p>عبوات متينة ومرتبة تحافظ على شكل القطع وتجعلها جاهزة للتقديم كهدية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- الأسئلة الشائعة (3 أسئلة) -->
+    <section id="faq">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">الأسئلة <span>الشائعة</span></h2>
+          <p class="section-sub">إجابات سريعة قبل إرسال طلبك.</p>
+        </div>
+      </div>
+
+      <div class="faq-wrap">
+        <div class="faq-box open">
+          <button type="button" class="faq-btn">
+            <span>1. ما مدة تجهيز الطلبات والبوكسات الخاصة؟</span>
+            <span class="faq-sign">−</span>
+          </button>
+          <div class="faq-content">
+            الطلبات الجاهزة تُحضّر خلال نفس اليوم، بينما يُفضّل حجز بوكسات المناسبات الكبيرة قبل 24 ساعة لضمان التجهيز حسب رغبتك.
+          </div>
+        </div>
+
+        <div class="faq-box">
+          <button type="button" class="faq-btn">
+            <span>2. هل يمكن تشكيل علب الشوكولاتة والبسكويت حسب الذوق؟</span>
+            <span class="faq-sign">+</span>
+          </button>
+          <div class="faq-content">
+            نعم، يمكنك تحديد تفضيلاتك في خانة الملاحظات (مثل زيادة الشوكولاتة الداكنة أو تقليل الحشوات المسكّرة أو اختيار بسكويت الزبدة فقط).
+          </div>
+        </div>
+
+        <div class="faq-box">
+          <button type="button" class="faq-btn">
+            <span>3. كيف يتم حفظ الشوكولاتات والمخبوزات بعد الاستلام؟</span>
+            <span class="faq-sign">+</span>
+          </button>
+          <div class="faq-content">
+            يُحفظ البسكويت والمخبوزات في مكان جاف ومعتدل الحرارة في عبوتها المحكمة، وتُحفظ الشوكولاتة بعيداً عن أشعة الشمس والحرارة المباشرة.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- نموذج الطلب التفاعلي -->
+    <section id="order">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">جهّز <span>طلبك أو بوكس الضيافة</span></h2>
+          <p class="section-sub">املئي البيانات وسيظهر لك ملخص طلب مرتب جاهز للنسخ في ثوانٍ.</p>
+        </div>
+      </div>
+
+      <div class="order-panel">
+        <form id="orderForm">
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="custName">الاسم</label>
+              <input type="text" id="custName" placeholder="مثال: سناء محمد" required />
+            </div>
+            <div class="input-group">
+              <label for="custPhone">رقم الهاتف / واتساب</label>
+              <input type="text" id="custPhone" placeholder="مثال: 010xxxxxxxx" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="orderChoice">الاختيار الأساسي</label>
+              <select id="orderChoice">
+                <option value="بوكس الدار الملكي (690 ج.م)">بوكس الدار الملكي (690 ج.م)</option>
+                <option value="بوكس الفطور والقهوة (380 ج.م)">بوكس الفطور والقهوة (380 ج.م)</option>
+                <option value="بوكس العائلة والمناسبات (920 ج.م)">بوكس العائلة والمناسبات (920 ج.م)</option>
+                <option value="علبة شوكولاتة وبونبوني (460 ج.م)">علبة شوكولاتة وبونبوني (460 ج.م)</option>
+                <option value="بوكس كرواسون بالزبدة واللوز (240 ج.م)">بوكس كرواسون بالزبدة واللوز (240 ج.م)</option>
+                <option value="كوكيز وبسكويت ضيافة">كوكيز وبسكويت ضيافة</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="orderQty">العدد</label>
+              <select id="orderQty">
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group" style="margin-bottom:14px;">
+            <label for="orderNotes">ملاحظات (تفضيلات الطعم أو موعد الاستلام)</label>
+            <textarea id="orderNotes" rows="3" placeholder="مثال: تفضيل شوكولاتة بالحليب وبسكويت زبدة بدون مكسرات..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-gold">تحديث ملخص الطلب</button>
+          <div class="msg-status" id="orderStatus"></div>
+        </form>
+
+        <div class="receipt-box">
+          <h3>ملخص الطلب الجاهز</h3>
+          <div class="receipt-text" id="receiptBox">الاسم: لم يُحدد بعد
+الهاتف: لم يُحدد بعد
+الاختيار: بوكس الدار الملكي (690 ج.م)
+العدد: 1
+ملاحظات: لا توجد ملاحظات إضافية</div>
+          <button type="button" class="btn-outline" id="copyReceiptBtn" style="width:100%;">نسخ ملخص الطلب</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>دار الكراميل والشكولاتة</strong> — مخبوزات وشوكولاتات وبسكويتات يومية</div>
+      <div>جميع الحقوق محفوظة © 2026</div>
+    </div>
+  </footer>
+
+  <script>
+    // فلترة الأقسام (الكل / مخبوزات / شوكولاتات / بسكويتات)
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const prodCards = document.querySelectorAll(".prod-card");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+
+        prodCards.forEach((card) => {
+          if (cat === "all" || card.dataset.cat === cat) {
+            card.style.display = "flex";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
+    // تفاعل الأسئلة الشائعة
+    document.querySelectorAll(".faq-box").forEach((box) => {
+      const btn = box.querySelector(".faq-btn");
+      const sign = box.querySelector(".faq-sign");
+      btn.addEventListener("click", () => {
+        const opened = box.classList.contains("open");
+        document.querySelectorAll(".faq-box").forEach((other) => {
+          other.classList.remove("open");
+          other.querySelector(".faq-sign").textContent = "+";
+        });
+        if (!opened) {
+          box.classList.add("open");
+          sign.textContent = "−";
+        }
+      });
+    });
+
+    // تحديث ونسخ ملخص الطلب
+    const orderForm = document.getElementById("orderForm");
+    const receiptBox = document.getElementById("receiptBox");
+    const orderStatus = document.getElementById("orderStatus");
+    const copyReceiptBtn = document.getElementById("copyReceiptBtn");
+
+    function updateReceipt() {
+      const name = document.getElementById("custName").value.trim() || "لم يُحدد بعد";
+      const phone = document.getElementById("custPhone").value.trim() || "لم يُحدد بعد";
+      const choice = document.getElementById("orderChoice").value;
+      const qty = document.getElementById("orderQty").value;
+      const notes = document.getElementById("orderNotes").value.trim() || "لا توجد ملاحظات إضافية";
+
+      receiptBox.textContent =
+        `الاسم: ${name}\n` +
+        `الهاتف: ${phone}\n` +
+        `الاختيار: ${choice}\n` +
+        `العدد: ${qty}\n` +
+        `ملاحظات: ${notes}`;
+    }
+
+    ["custName", "custPhone", "orderChoice", "orderQty", "orderNotes"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateReceipt);
+      document.getElementById(id).addEventListener("change", updateReceipt);
+    });
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      updateReceipt();
+      orderStatus.textContent = "تم تحديث ملخص الطلب بنجاح.";
+    });
+
+    copyReceiptBtn.addEventListener("click", async () => {
+      updateReceipt();
+      try {
+        await navigator.clipboard.writeText(receiptBox.textContent);
+        orderStatus.textContent = "تم نسخ ملخص الطلب إلى الحافظة.";
+      } catch {
+        orderStatus.textContent = "يمكنك تحديد النص ونسخه مباشرة من المربع.";
+      }
+    });
+  </script>
+</body>
+</html>
