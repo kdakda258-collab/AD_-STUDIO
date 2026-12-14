@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إستاتيو | الاستثمار العقاري الذكي والعوائد المدروسة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F7F8FC;
+      --bg-soft: #EEF1F8;
+      --surface: #FFFFFF;
+      --navy-dark: #101A36;
+      --navy-mid: #23335E;
+      --royal-blue: #2F55D4;
+      --lavender-glow: #D9D2FF;
+      --sky-mist: #DCE7FF;
+      --mint-accent: #18A974;
+      --text-main: #121826;
+      --text-sub: #5A647A;
+      --border-light: #E4E8F2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* شريط التنقل */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 14px 20px;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--navy-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--navy-dark), var(--royal-blue));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy-dark);
+    }
+
+    .btn-dark {
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-dark:hover {
+      background-color: var(--navy-mid);
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background-color: var(--surface);
+      color: var(--navy-dark);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-light:hover {
+      background-color: var(--bg-soft);
+      transform: translateY(-1px);
+    }
+
+    /* القسم الرئيسي Hero */
+    .hero-section {
+      max-width: 1180px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #2A4C7E 0%, #3E669E 48%, #B9B8DC 100%);
+      border-radius: 28px;
+      padding: 36px 28px;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(16, 26, 54, 0.14);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(1.85rem, 3.8vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero-card h1 em {
+      font-style: italic;
+      font-weight: 800;
+      color: #F3EFFF;
+    }
+
+    .hero-card p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 22px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 16px 32px rgba(10, 18, 42, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: #1C2744;
+      min-height: 300px;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .floating-stat-left {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--navy-dark);
+      padding: 10px 14px;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(16, 26, 54, 0.18);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .floating-stat-left strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--royal-blue);
+    }
+
+    .floating-stat-bottom {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--navy-dark);
+      padding: 10px 16px;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(16, 26, 54, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .donut-mini {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: conic-gradient(var(--royal-blue) 0% 68%, var(--lavender-glow) 68% 92%, #FFB86C 92% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .donut-mini::after {
+      content: "84%";
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-dark);
+    }
+
+    /* الأقسام العامة */
+    section {
+      max-width: 1180px;
+      margin: 46px auto;
+      padding: 0 16px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 900;
+      color: var(--navy-dark);
+      line-height: 1.25;
+    }
+
+    .section-title em {
+      font-style: italic;
+      font-weight: 800;
+      color: var(--royal-blue);
+    }
+
+    .section-desc {
+      color: var(--text-sub);
+      font-size: 0.98rem;
+      max-width: 580px;
+    }
+
+    /* قسم التحليلات والأرقام */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .insights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(16, 26, 54, 0.04);
+    }
+
+    .pillar-card:hover, .pillar-card.active {
+      border-color: var(--royal-blue);
+      box-shadow: 0 10px 24px rgba(47, 85, 212, 0.1);
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      color: var(--navy-dark);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      color: var(--text-sub);
+      font-size: 0.9rem;
+    }
+
+    .chart-panel {
+      background: linear-gradient(160deg, #EEF1FF 0%, #E3DCFF 55%, #F4F1FF 100%);
+      border: 1px solid #D8D1FA;
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .chart-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .revenue-box strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .revenue-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+
+    .growth-pill {
+      background: #E4F8EF;
+      color: var(--mint-accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .chart-box {
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-mini {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-mini span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .kpi-mini strong {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+
+    /* شبكة العقارات والمشروعات */
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .prop-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(16, 26, 54, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .prop-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(16, 26, 54, 0.1);
+    }
+
+    .prop-img-wrap {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+    }
+
+    .prop-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prop-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(16, 26, 54, 0.85);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .prop-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .prop-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+
+    .prop-loc {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .prop-metrics {
+      display: flex;
+      justify-content: space-between;
+      background: var(--bg-page);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-top: auto;
+      font-size: 0.86rem;
+    }
+
+    .prop-metrics div span {
+      display: block;
+      color: var(--text-sub);
+      font-size: 0.75rem;
+    }
+
+    .prop-metrics div strong {
+      color: var(--navy-dark);
+      font-weight: 900;
+    }
+
+    /* خطط السداد */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 8px 22px rgba(16, 26, 54, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .plan-card.featured {
+      background: linear-gradient(165deg, #101A36 0%, #23386E 100%);
+      color: #FFFFFF;
+      border-color: var(--navy-dark);
+      box-shadow: 0 16px 34px rgba(16, 26, 54, 0.18);
+    }
+
+    .plan-tag {
+      align-self: flex-start;
+      background: var(--bg-soft);
+      color: var(--royal-blue);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .plan-card.featured .plan-tag {
+      background: rgba(255, 255, 255, 0.16);
+      color: #E3E9FF;
+    }
+
+    .plan-percent {
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .plan-percent span {
+      font-size: 0.95rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .plan-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .plan-card.featured .plan-list {
+      color: #DCE4F8;
+    }
+
+    .plan-list li::before {
+      content: "✓ ";
+      color: var(--mint-accent);
+      font-weight: 900;
+    }
+
+    /* شبكة المزايا (6 خانات) */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(16, 26, 54, 0.04);
+    }
+
+    .feat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      color: var(--royal-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .feat-card h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .feat-card p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* خريطة الموقع والمعالم القريبة */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .landmarks-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 8px 22px rgba(16, 26, 54, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .landmark-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .landmark-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-page);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .landmark-time {
+      background: var(--sky-mist);
+      color: var(--royal-blue);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .map-frame-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 10px 26px rgba(16, 26, 54, 0.07);
+      min-height: 320px;
+      background: #E8EEF9;
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      border: 0;
+      display: block;
+    }
+
+    /* الأسئلة الشائعة (3 أسئلة) */
+    .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(16, 26, 54, 0.04);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      text-align: right;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--royal-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--text-sub);
+      font-size: 0.94rem;
+      border-top: 1px dashed var(--border-light);
+      padding-top: 12px;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* نموذج حجز المعاينة والاستشارة */
+    .inquiry-box {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 12px 28px rgba(16, 26, 54, 0.06);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .inquiry-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #D5DCEB;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #FAFBFD;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--royal-blue);
+      background: #fff;
+    }
+
+    .preview-card {
+      background: linear-gradient(155deg, #F0F3FF, #E7E1FF);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid #D9D3FA;
+    }
+
+    .preview-card h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+    }
+
+    .preview-text {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      white-space: pre-line;
+      line-height: 1.65;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-light);
+    }
+
+    .status-note {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--royal-blue);
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #DCE2F2;
+      padding: 24px 16px;
+      margin-top: 52px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-badge">E</span>
+        <span>إستاتيو العقارية</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#insights">تحليلات السوق</a>
+        <a href="#properties">الوحدات</a>
+        <a href="#payment-plans">خطط السداد</a>
+        <a href="#location">الموقع</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#inquiry">طلب معاينة</a>
+      </nav>
+      <a href="#inquiry" class="btn-dark">ابدأ استثمارك الآن</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- القسم الرئيسي -->
+    <section class="hero-section">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-tag">محفظة عقارية مختارة بعناية</span>
+            <h1>اكتشف فرص <em>الاستثمار العقاري</em> عالية النمو</h1>
+            <p>نجمع بين التصميم المعماري الفاخر والبيانات الواقعية للسوق لمساعدتك في اختيار وحدات سكنية وتجارية بعوائد مستقرة وقيمة مستقبلية متصاعدة.</p>
+            <div class="hero-actions">
+              <a href="#inquiry" class="btn-dark" style="background:#FFFFFF; color:#101A36;">احجز استشارة عقارية</a>
+              <a href="#properties" class="btn-light" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border-color:rgba(255,255,255,0.35);">استعرض الوحدات</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
+              alt="فيلا حديثة بتصميم معماري عصري" />
+
+            <div class="floating-stat-left">
+              <span>متوسط عائد سنوي</span>
+              <strong>+14.8% سنوياً</strong>
+            </div>
+
+            <div class="floating-stat-bottom">
+              <div class="donut-mini"></div>
+              <div>
+                <div style="font-size:0.78rem; color:#5A647A; font-weight:700;">معدل الإشغال الفعلي</div>
+                <div style="font-size:0.98rem; font-weight:900; color:#101A36;">94.2% في المشاريع النشطة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم البيانات والتحليلات -->
+    <section id="insights">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">رؤية عقارية <em>مبنية على البيانات</em></h2>
+          <p class="section-desc">مؤشرات واضحة تساعدك على مقارنة العوائد وحركة الأسعار قبل اتخاذ قرار الشراء أو الاستثمار.</p>
+        </div>
+      </div>
+
+      <div class="insights-grid">
+        <div class="pillar-list" id="pillarList">
+          <div class="pillar-card active" data-index="0">
+            <div class="pillar-top">
+              <span>تحليل السوق والمناطق</span>
+              <span>01</span>
+            </div>
+            <p>متابعة نمو الطلب السكني والتجاري في المناطق الحيوية ومؤشرات متوسط سعر المتر.</p>
+          </div>
+
+          <div class="pillar-card" data-index="1">
+            <div class="pillar-top">
+              <span>توقعات النمو والعوائد</span>
+              <span>02</span>
+            </div>
+            <p>تقدير العائد الإيجاري المتوقع وزيادة قيمة الأصل خلال 3 إلى 5 سنوات.</p>
+          </div>
+
+          <div class="pillar-card" data-index="2">
+            <div class="pillar-top">
+              <span>توصيات عملية واضحة</span>
+              <span>03</span>
+            </div>
+            <p>ترشيح وحدات تناسب ميزانيتك سواء لهدف السكن الفوري أو الدخل الإيجاري المنتظم.</p>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-top-bar">
+            <div class="revenue-box">
+              <strong id="chartLabel">إجمالي العوائد السنوية المتوقعة</strong>
+              <div class="revenue-num" id="chartMainValue">$96,437</div>
+            </div>
+            <span class="growth-pill" id="chartBadge">▲ +18.4% نمو سنوي</span>
+          </div>
+
+          <div class="chart-box">
+            <svg viewBox="0 0 420 150" width="100%" height="150" aria-label="رسم بياني للعوائد العقارية">
+              <line x1="20" y1="25" x2="400" y2="25" stroke="#E5E8F5" stroke-width="1" />
+              <line x1="20" y1="65" x2="400" y2="65" stroke="#E5E8F5" stroke-width="1" />
+              <line x1="20" y1="105" x2="400" y2="105" stroke="#E5E8F5" stroke-width="1" />
+
+              <rect x="38" y="88" width="32" height="37" rx="7" fill="#B8C7FF" />
+              <rect x="96" y="74" width="32" height="51" rx="7" fill="#9BB0FF" />
+              <rect x="154" y="58" width="32" height="67" rx="7" fill="#7D96FF" />
+              <rect x="212" y="46" width="32" height="79" rx="7" fill="#5B78F6" />
+              <rect x="270" y="32" width="32" height="93" rx="7" fill="#3B5BE8" />
+              <rect x="328" y="18" width="32" height="107" rx="7" fill="#101A36" />
+
+              <text x="54" y="142" text-anchor="middle" font-size="11" fill="#5A647A" font-weight="700">2021</text>
+              <text x="112" y="142" text-anchor="middle" font-size="11" fill="#5A647A" font-weight="700">2022</text>
+              <text x="170" y="142" text-anchor="middle" font-size="11" fill="#5A647A" font-weight="700">2023</text>
+              <text x="228" y="142" text-anchor="middle" font-size="11" fill="#5A647A" font-weight="700">2024</text>
+              <text x="286" y="142" text-anchor="middle" font-size="11" fill="#5A647A" font-weight="700">2025</text>
+              <text x="344" y="142" text-anchor="middle" font-size="11" fill="#101A36" font-weight="800">2026</text>
+            </svg>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-mini">
+              <span>وحدات متاحة حالياً</span>
+              <strong>48 وحدة</strong>
+            </div>
+            <div class="kpi-mini">
+              <span>فترة السداد المرنة</span>
+              <strong>حتى 8 سنوات</strong>
+            </div>
+            <div class="kpi-mini">
+              <span>عائد الإيجار السنوي</span>
+              <strong>8.5% – 12%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الوحدات والمشروعات العقارية -->
+    <section id="properties">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">وحدات مختارة <em>بأرقام واضحة</em></h2>
+          <p class="section-desc">نماذج عقارية جاهزة للمعاينة بتفاصيل المساحة، السعر، والعائد التقديري.</p>
+        </div>
+      </div>
+
+      <div class="properties-grid">
+        <article class="prop-card">
+          <div class="prop-img-wrap">
+            <span class="prop-badge">فيلا مستقلة</span>
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80" alt="فيلا سكنية فاخرة" />
+          </div>
+          <div class="prop-body">
+            <h3 class="prop-title">فيلا حديقة الواحة – نموذج A</h3>
+            <div class="prop-loc">الحي المتميز • مساحة 340 م² • 4 غرف نوم</div>
+            <div class="prop-metrics">
+              <div><span>السعر الإجمالي</span><strong>6,850,000 ج.م</strong></div>
+              <div><span>المقدم</span><strong>15%</strong></div>
+              <div><span>العائد المتوقع</span><strong>11.4%</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="prop-card">
+          <div class="prop-img-wrap">
+            <span class="prop-badge">شقة فندقية</span>
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="شقة حديثة بإطلالة" />
+          </div>
+          <div class="prop-body">
+            <h3 class="prop-title">شقة سولار ريزيدنس</h3>
+            <div class="prop-loc">المحور المركزي • مساحة 165 م² • 3 غرف نوم</div>
+            <div class="prop-metrics">
+              <div><span>السعر الإجمالي</span><strong>3,420,000 ج.م</strong></div>
+              <div><span>المقدم</span><strong>10%</strong></div>
+              <div><span>العائد المتوقع</span><strong>13.2%</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="prop-card">
+          <div class="prop-img-wrap">
+            <span class="prop-badge">تجاري / إداري</span>
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="مبنى إداري وتجاري عصري" />
+          </div>
+          <div class="prop-body">
+            <h3 class="prop-title">مجمع أوربان بزنس سنتر</h3>
+            <div class="prop-loc">منطقة الأعمال • مساحة 120 م² • تشطيب كامل</div>
+            <div class="prop-metrics">
+              <div><span>السعر الإجمالي</span><strong>4,950,000 ج.م</strong></div>
+              <div><span>المقدم</span><strong>20%</strong></div>
+              <div><span>العائد المتوقع</span><strong>15.6%</strong></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- قسم خطط السداد -->
+    <section id="payment-plans">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">خطط سداد <em>مرنة بدون فوائد</em></h2>
+          <p class="section-desc">أنظمة تقسيط مدروسة تناسب خطتك المالية وتمنحك مرونة كاملة حتى الاستلام.</p>
+        </div>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-card">
+          <span class="plan-tag">خطة الانطلاق</span>
+          <div class="plan-percent">10% <span>مقدم تعاقد</span></div>
+          <ul class="plan-list">
+            <li>تقسيط متساوٍ حتى 8 سنوات</li>
+            <li>دفعة استلام 10% عند التسليم</li>
+            <li>بدون فوائد بنكية إضافية</li>
+          </ul>
+          <a href="#inquiry" class="btn-light" style="margin-top:auto;">اختر هذه الخطة</a>
+        </div>
+
+        <div class="plan-card featured">
+          <span class="plan-tag">الأكثر طلباً للمستثمرين</span>
+          <div class="plan-percent">15% <span>مقدم تعاقد</span></div>
+          <ul class="plan-list">
+            <li>تقسيط مريح على 6 سنوات</li>
+            <li>خصم مباشر 7% على إجمالي الوحدة</li>
+            <li>أولوية اختيار الموقع والإطلالة</li>
+          </ul>
+          <a href="#inquiry" class="btn-dark" style="background:#FFFFFF; color:#101A36; margin-top:auto;">احجز بهذه الخطة</a>
+        </div>
+
+        <div class="plan-card">
+          <span class="plan-tag">السداد النقدي (كاش)</span>
+          <div class="plan-percent">22% <span>خصم فوري</span></div>
+          <ul class="plan-list">
+            <li>استلام فوري للوحدات الجاهزة</li>
+            <li>إعفاء كامل من مصاريف الصيانة الأولى</li>
+            <li>أعلى عائد إيجاري صافي من اليوم الأول</li>
+          </ul>
+          <a href="#inquiry" class="btn-light" style="margin-top:auto;">استفسر عن العرض</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم المزايا والمنظومة -->
+    <section id="features">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">منظومة عقارية <em>متكاملة وسلسة</em></h2>
+          <p class="section-desc">تجربة واضحة من أول استفسار وحتى استلام وحدتك ومتابعة أدائها.</p>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">01</div>
+          <h3>اختيار عقاري ذكي</h3>
+          <p>مقارنة مباشرة للمواقع، المساحات، وخطط التقسيط لاختيار الأنسب لهدفك.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">02</div>
+          <h3>تقدير دقيق للعوائد</h3>
+          <p>حساب واضح للقيمة الإيجارية المتوقعة ومعدل النمو السنوي لكل وحدة.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">03</div>
+          <h3>شفافية في الأسعار</h3>
+          <p>تفاصيل واضحة للمقدم، الأقساط الشهرية، وجدول التسليم دون تعقيد.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">04</div>
+          <h3>متابعة دورية للمشروع</h3>
+          <p>تحديثات مستمرة لنسب التنفيذ والمراحل الإنشائية حتى التسليم.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">05</div>
+          <h3>إدارة تأجير وتشغيل</h3>
+          <p>مساعدة في تسويق الوحدات الاستثمارية وتنظيم العقود والعوائد.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">06</div>
+          <h3>دعم ومرافقة كاملة</h3>
+          <p>فريق استشاري يرافقك خطوة بخطوة من المعاينة وحتى التعاقد.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم خريطة الموقع والمعالم القريبة -->
+    <section id="location">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">موقع استراتيجي <em>قريب من كل محور</em></h2>
+          <p class="section-desc">سهولة الوصول من الطرق الرئيسية والخدمات الحيوية تضمن أعلى قيمة استثمارية لوحدتك.</p>
+        </div>
+      </div>
+
+      <div class="location-grid">
+        <div class="landmarks-card">
+          <div>
+            <h3 style="font-size:1.12rem; font-weight:900; color:var(--navy-dark); margin-bottom:6px;">أبرز المعالم المحيطة</h3>
+            <p style="font-size:0.9rem; color:var(--text-sub); margin-bottom:14px;">موقع حيوي يربط بين المناطق السكنية الهادئة ومراكز الأعمال والخدمات.</p>
+            <div class="landmark-list">
+              <div class="landmark-item">
+                <span>المحور المركزي الرئيسي</span>
+                <span class="landmark-time">3 دقائق</span>
+              </div>
+              <div class="landmark-item">
+                <span>منطقة الأعمال والبنوك</span>
+                <span class="landmark-time">7 دقائق</span>
+              </div>
+              <div class="landmark-item">
+                <span>الجامعات والمدارس الدولية</span>
+                <span class="landmark-time">10 دقائق</span>
+              </div>
+              <div class="landmark-item">
+                <span>المطار الدولي والطريق الدائري</span>
+                <span class="landmark-time">18 دقيقة</span>
+              </div>
+            </div>
+          </div>
+          <a href="#inquiry" class="btn-dark" style="width:100%;">احجز جولة معاينة للموقع</a>
+        </div>
+
+        <div class="map-frame-wrap">
+          <iframe
+            title="خريطة موقع المشروعات العقارية"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=30.9200%2C29.9300%2C31.0200%2C30.0000&layer=mapnik&marker=29.9650%2C30.9700"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الأسئلة الشائعة (3 أسئلة) -->
+    <section id="faq">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">الأسئلة <em>الشائعة</em></h2>
+          <p class="section-desc">إجابات واضحة لأكثر الاستفسارات شيوعاً قبل حجز وحدتك.</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span>1. هل الوحدات متاحة للاستلام الفوري أم تحت الإنشاء؟</span>
+            <span class="faq-icon">−</span>
+          </button>
+          <div class="faq-a">
+            تتوفر لدينا وحدات جاهزة للاستلام الفوري بتشطيب كامل، بالإضافة إلى مراحل جديدة تحت الإنشاء بمواعيد تسليم محددة في العقد تبدأ من 12 إلى 24 شهراً.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>2. كيف يتم احتساب العائد الإيجاري المتوقع للوحدات الاستثمارية؟</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            يتم احتساب العائد بناءً على متوسط القيمة الإيجارية الفعلية في المنطقة ونوع الوحدة (سكنية أو تجارية/إدارية)، مع إمكانية تفويض فريق إدارة التشغيل لتأجير الوحدة نيابة عنك.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>3. هل يمكن معاينة الوحدة على أرض الواقع قبل دفع أي مقدم؟</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            بالتأكيد، يمكنك حجز موعد معاينة مجانية للموقع والنماذج الجاهزة برفقة مستشار عقاري لمقارنة المساحات وخطط السداد قبل اتخاذ أي قرار تعاقدي.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم طلب المعاينة والاستشارة -->
+    <section id="inquiry">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">احجز <em>معاينة أو استشارة</em></h2>
+          <p class="section-desc">حدد نوع الوحدة والميزانية التقريبية لتجهيز ملخص طلبك فوراً.</p>
+        </div>
+      </div>
+
+      <div class="inquiry-box">
+        <form id="inquiryForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="clientName">الاسم الكامل</label>
+              <input type="text" id="clientName" placeholder="مثال: أحمد محمود" required />
+            </div>
+            <div class="field">
+              <label for="clientPhone">رقم الهاتف / واتساب</label>
+              <input type="text" id="clientPhone" placeholder="مثال: 010xxxxxxxx" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="unitType">نوع العقار المطلوب</label>
+              <select id="unitType">
+                <option value="فيلا مستقلة">فيلا مستقلة</option>
+                <option value="شقة سكنية / فندقية">شقة سكنية / فندقية</option>
+                <option value="مكتب إداري أو محل تجاري">مكتب إداري أو محل تجاري</option>
+                <option value="أرض أو فرصة استثمارية">أرض أو فرصة استثمارية</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budgetRange">الميزانية التقديرية</label>
+              <select id="budgetRange">
+                <option value="أقل من 3.5 مليون ج.م">أقل من 3.5 مليون ج.م</option>
+                <option value="3.5 – 6 مليون ج.م" selected>3.5 – 6 مليون ج.م</option>
+                <option value="6 – 10 مليون ج.م">6 – 10 مليون ج.م</option>
+                <option value="أكثر من 10 مليون ج.م">أكثر من 10 مليون ج.م</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:14px;">
+            <label for="clientNotes">ملاحظات إضافية (المنطقة المفضلة أو خطة السداد)</label>
+            <textarea id="clientNotes" rows="3" placeholder="مثال: أفضّل تقسيط على 6 سنوات واستلام خلال عام..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-dark">تحديث ملخص الطلب</button>
+          <div class="status-note" id="formStatus"></div>
+        </form>
+
+        <div class="preview-card">
+          <h3>ملخص طلب المعاينة الجاهز</h3>
+          <div class="preview-text" id="summaryBox">الاسم: لم يُحدد بعد
+الهاتف: لم يُحدد بعد
+نوع العقار: فيلا مستقلة
+الميزانية: 3.5 – 6 مليون ج.م
+ملاحظات: لا توجد ملاحظات إضافية</div>
+          <button type="button" class="btn-light" id="copySummaryBtn" style="width:100%;">نسخ ملخص الطلب</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>إستاتيو العقارية</strong> — حلول واستثمارات عقارية مدروسة</div>
+      <div>جميع الحقوق محفوظة © 2026</div>
+    </div>
+  </footer>
+
+  <script>
+    const pillarData = [
+      {
+        label: "إجمالي العوائد السنوية المتوقعة",
+        value: "$96,437",
+        badge: "▲ +18.4% نمو سنوي"
+      },
+      {
+        label: "متوسط ارتفاع قيمة الأصول العقارية",
+        value: "+22.6%",
+        badge: "▲ أداء قوي في المناطق الجديدة"
+      },
+      {
+        label: "نسبة الوحدات المؤجرة بنجاح",
+        value: "94.2%",
+        badge: "▲ تشغيل منتظم وعوائد مستقرة"
+      }
+    ];
+
+    const pillars = document.querySelectorAll(".pillar-card");
+    const chartLabel = document.getElementById("chartLabel");
+    const chartMainValue = document.getElementById("chartMainValue");
+    const chartBadge = document.getElementById("chartBadge");
+
+    pillars.forEach((card) => {
+      card.addEventListener("click", () => {
+        pillars.forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        const item = pillarData[Number(card.dataset.index)];
+        chartLabel.textContent = item.label;
+        chartMainValue.textContent = item.value;
+        chartBadge.textContent = item.badge;
+      });
+    });
+
+    // تفاعل الأسئلة الشائعة
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      const btn = item.querySelector(".faq-q");
+      const icon = item.querySelector(".faq-icon");
+      btn.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((other) => {
+          other.classList.remove("open");
+          other.querySelector(".faq-icon").textContent = "+";
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          icon.textContent = "−";
+        }
+      });
+    });
+
+    const inquiryForm = document.getElementById("inquiryForm");
+    const summaryBox = document.getElementById("summaryBox");
+    const formStatus = document.getElementById("formStatus");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+
+    function refreshSummary() {
+      const name = document.getElementById("clientName").value.trim() || "لم يُحدد بعد";
+      const phone = document.getElementById("clientPhone").value.trim() || "لم يُحدد بعد";
+      const unit = document.getElementById("unitType").value;
+      const budget = document.getElementById("budgetRange").value;
+      const notes = document.getElementById("clientNotes").value.trim() || "لا توجد ملاحظات إضافية";
+
+      summaryBox.textContent =
+        `الاسم: ${name}\n` +
+        `الهاتف: ${phone}\n` +
+        `نوع العقار: ${unit}\n` +
+        `الميزانية: ${budget}\n` +
+        `ملاحظات: ${notes}`;
+    }
+
+    ["clientName", "clientPhone", "unitType", "budgetRange", "clientNotes"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", refreshSummary);
+      document.getElementById(id).addEventListener("change", refreshSummary);
+    });
+
+    inquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      refreshSummary();
+      formStatus.textContent = "تم تحديث ملخص الطلب بنجاح، يمكنك نسخه الآن.";
+    });
+
+    copySummaryBtn.addEventListener("click", async () => {
+      refreshSummary();
+      try {
+        await navigator.clipboard.writeText(summaryBox.textContent);
+        formStatus.textContent = "تم نسخ ملخص الطلب إلى الحافظة.";
+      } catch {
+        formStatus.textContent = "يمكنك تحديد النص ونسخه مباشرة من المربع.";
+      }
+    });
+  </script>
+</body>
+</html>
