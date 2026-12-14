@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استوديو الإعلانات الإبداعية | AI & Video Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* لوحة ألوان البينك البودر المتناسقة */
+      --bg-powder: #F8E1E7;         /* الخلفية الأساسية: بينك بودر ناعم ومريح */
+      --bg-powder-soft: #FDF2F5;    /* خلفية فاتحة جداً للكروت */
+      --pink-medium: #C96482;       /* بينك متوسط لخلفيات النصوص البيضاء */
+      --pink-deep: #8F2D4E;         /* بينك غامق للأزرار والعناوين */
+      --pink-darker: #691B36;       /* درجة أغمق للتحديد والتباين */
+      --pink-border: #E5B4C3;       /* حدود ناعمة */
+      --white: #FFFFFF;
+      --text-on-light: #5C1931;     /* لون نص غامق أنيق فوق البودر الفاتح */
+      --shadow-soft: 0 12px 30px rgba(143, 45, 78, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-powder);
+      background-image: radial-gradient(circle at top right, #FCECEF 0%, #F8E1E7 55%, #F2CFD8 100%);
+      color: var(--text-on-light);
+      line-height: 1.7;
+    }
+
+    /* كلاس مخصص للنصوص البيضاء المحددة بوضوح فوق البينك */
+    .white-outlined {
+      color: var(--white);
+      text-shadow:
+        0 1px 2px rgba(105, 27, 54, 0.75),
+        0 0 1px rgba(105, 27, 54, 0.9);
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* الشريط العلوي */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(143, 45, 78, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--pink-border);
+      padding: 14px 0;
+      box-shadow: 0 4px 20px rgba(105, 27, 54, 0.18);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 1px 3px rgba(105, 27, 54, 0.6);
+    }
+
+    .brand span {
+      background: var(--bg-powder);
+      color: var(--pink-deep);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-shadow: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.25s;
+      text-shadow: 0 1px 2px rgba(105, 27, 54, 0.5);
+    }
+
+    nav a:hover {
+      color: #FFD6E2;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-deep), var(--pink-darker));
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 18px rgba(143, 45, 78, 0.28);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #A3365B, var(--pink-deep));
+    }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--pink-deep);
+      border-color: var(--pink-deep);
+    }
+
+    .btn-light:hover {
+      background: var(--bg-powder-soft);
+      transform: translateY(-2px);
+    }
+
+    /* القسم الترحيبي (Hero) */
+    .hero {
+      padding: 60px 0 45px;
+      text-align: center;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #C86382 0%, #9E3859 100%);
+      border: 2px solid var(--white);
+      border-radius: 28px;
+      padding: 48px 28px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid var(--white);
+      color: var(--white);
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      text-shadow: 0 1px 2px rgba(105, 27, 54, 0.6);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* عناوين الأقسام */
+    section {
+      padding: 45px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-title h2 {
+      display: inline-block;
+      background: var(--pink-deep);
+      color: var(--white);
+      padding: 8px 26px;
+      border-radius: 50px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      border: 2px solid var(--white);
+      box-shadow: 0 6px 16px rgba(143, 45, 78, 0.2);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-on-light);
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    /* حاسبة الأسعار التفاعلية */
+    .calc-box {
+      background: var(--bg-powder-soft);
+      border: 2px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .calc-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-group {
+      margin-bottom: 22px;
+    }
+
+    .option-group label {
+      display: block;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      background: var(--white);
+      color: var(--text-on-light);
+      border: 2px solid var(--pink-border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--pink-deep);
+    }
+
+    .choice-btn.active {
+      background: var(--pink-deep);
+      color: var(--white);
+      border-color: var(--pink-darker);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 12px rgba(143, 45, 78, 0.25);
+    }
+
+    /* كارت النتيجة والملخص */
+    .summary-card {
+      background: linear-gradient(160deg, #B84D6E 0%, #862646 100%);
+      border: 2px solid var(--white);
+      border-radius: 22px;
+      padding: 26px;
+      color: var(--white);
+      box-shadow: 0 10px 25px rgba(134, 38, 70, 0.25);
+    }
+
+    .summary-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .price-display {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin: 12px 0;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      border-radius: 16px;
+      padding: 10px 16px;
+      text-align: center;
+      text-shadow: 0 2px 4px rgba(80, 15, 38, 0.65);
+    }
+
+    .summary-details {
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      background: rgba(105, 27, 54, 0.28);
+      padding: 12px 14px;
+      border-radius: 12px;
+      line-height: 1.8;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .copy-feedback {
+      display: none;
+      margin-top: 10px;
+      background: var(--white);
+      color: var(--pink-deep);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* معرض الأعمال والفيديوهات */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .video-card {
+      background: var(--white);
+      border: 2px solid var(--pink-border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #4A1426;
+    }
+
+    .video-frame iframe,
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      object-fit: cover;
+    }
+
+    .video-info {
+      padding: 18px 20px;
+      background: linear-gradient(180deg, #C76281 0%, #9E3859 100%);
+      color: var(--white);
+      flex-grow: 1;
+    }
+
+    .video-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid var(--white);
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-info h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 2px rgba(80, 15, 38, 0.7);
+    }
+
+    .video-info p {
+      font-size: 0.92rem;
+      opacity: 0.96;
+      text-shadow: 0 1px 2px rgba(80, 15, 38, 0.6);
+    }
+
+    /* الخدمات */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: linear-gradient(145deg, #C96482, #9D3758);
+      border: 2px solid var(--white);
+      border-radius: 20px;
+      padding: 24px 20px;
+      color: var(--white);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--bg-powder);
+      color: var(--pink-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      border: 2px solid var(--white);
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      text-shadow: 0 1px 2px rgba(80, 15, 38, 0.7);
+    }
+
+    .service-card p {
+      font-size: 0.93rem;
+      text-shadow: 0 1px 2px rgba(80, 15, 38, 0.55);
+    }
+
+    /* التذييل */
+    footer {
+      margin-top: 40px;
+      background: var(--pink-deep);
+      color: var(--white);
+      text-align: center;
+      padding: 28px 16px;
+      border-top: 3px solid var(--white);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand" id="brandNameDisplay">إبداع ستوديو <span>AI Video</span></a>
+      <nav>
+        <a href="#pricing">حاسبة الأسعار</a>
+        <a href="#portfolio">أعمالنا</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#pricing" class="btn btn-light" style="padding: 7px 16px; font-size: 0.9rem;">احسب سعر إعلانك</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- القسم الترحيبي -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card white-outlined">
+        <div class="badge">✨ إعلانات فيديو احترافية بالذكاء الاصطناعي والمونتاج</div>
+        <h1>حوّل فكرة منتجك لإعلان سينمائي يخطف الأنظار</h1>
+        <p>
+          نجمع بين أحدث تقنيات الذكاء الاصطناعي والمونتاج الاحترافي والتعليق الصوتي العربي لإنتاج إعلانات تجارية وقصص مصورة تناسب السوشيال ميديا بأعلى جودة.
+        </p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-light">احسب تكلفة إعلانك الآن ↓</a>
+          <a href="#portfolio" class="btn btn-primary">شاهد نماذج الأعمال</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم حاسبة الأسعار -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-title">
+        <h2>حاسبة الأسعار التفاعلية</h2>
+        <p>اختاري تفاصيل الإعلان المناسبة لمشروعك لمعرفة التكلفة التقديرية فوراً</p>
+      </div>
+
+      <div class="calc-box">
+        <div>
+          <!-- مدة الفيديو -->
+          <div class="option-group">
+            <label>1. مدة الفيديو:</label>
+            <div class="choices" id="durationChoices">
+              <button type="button" class="choice-btn" data-price="400" data-label="15 ثانية">15 ثانية (400 ج)</button>
+              <button type="button" class="choice-btn active" data-price="750" data-label="30 ثانية">30 ثانية (750 ج)</button>
+              <button type="button" class="choice-btn" data-price="1300" data-label="60 ثانية">60 ثانية (1300 ج)</button>
+            </div>
+          </div>
+
+          <!-- نوع الإعلان -->
+          <div class="option-group">
+            <label>2. نوع الإعلان وأسلوب التنفيذ:</label>
+            <div class="choices" id="typeChoices">
+              <button type="button" class="choice-btn active" data-price="200" data-label="إعلان منتج / أكشن وخيال علمي">إعلان منتج / أكشن (+200 ج)</button>
+              <button type="button" class="choice-btn" data-price="150" data-label="إعلان بأسلوب UGC / قصة">أسلوب UGC / قصة (+150 ج)</button>
+              <button type="button" class="choice-btn" data-price="200" data-label="فيديو كرتوني / تحريك">فيديو كرتوني (+200 ج)</button>
+            </div>
+          </div>
+
+          <!-- التعليق الصوتي -->
+          <div class="option-group">
+            <label>3. إضافة تعليق صوتي عربي (Voiceover):</label>
+            <div class="choices" id="voiceChoices">
+              <button type="button" class="choice-btn" data-price="0" data-label="بدون تعليق صوتي">بدون تعليق صوتي</button>
+              <button type="button" class="choice-btn active" data-price="100" data-label="مع تعليق صوتي عربي">نعم، تعليق صوتي (+100 ج)</button>
+            </div>
+          </div>
+
+          <!-- الجودة والتسليم -->
+          <div class="option-group" style="margin-bottom: 0;">
+            <label>4. الجودة وسرعة التسليم:</label>
+            <div class="choices" id="qualityChoices">
+              <button type="button" class="choice-btn active" data-price="0" data-label="جودة قياسية HD">جودة قياسية HD</button>
+              <button type="button" class="choice-btn" data-price="150" data-label="جودة فائقة + تسليم سريع">جودة فائقة + تسليم سريع (+150 ج)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ملخص السعر -->
+        <div class="summary-card">
+          <h3>التكلفة التقديرية لإعلانك</h3>
+          <div class="price-display" id="totalPrice">1050 جنيه</div>
+          <div class="summary-details" id="summaryText">
+            • المدة: 30 ثانية<br>
+            • النوع: إعلان منتج / أكشن وخيال علمي<br>
+            • الصوت: مع تعليق صوتي عربي<br>
+            • الجودة: جودة قياسية HD
+          </div>
+
+          <button type="button" class="btn btn-light" style="width: 100%; margin-bottom: 10px;" id="primaryActionBtn">
+            📋 نسخ تفاصيل الباقة للتواصل
+          </button>
+
+          <a href="#" target="_blank" class="btn btn-primary" style="width: 100%;" id="externalProfileBtn">
+            تواصل معنا عبر منصات العمل الحر ↗
+          </a>
+
+          <div class="copy-feedback" id="copyFeedback">
+            ✓ تم نسخ تفاصيل طلبك! يمكنك لصقها وإرسالها لنا مباشرة.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم معرض الأعمال والفيديوهات -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-title">
+        <h2>نماذج من أعمالنا</h2>
+        <p>شاهدي الفيديوهات مباشرة داخل الصفحة</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- العمل الأول (مثال تضمين فيديو يوتيوب يعمل داخل الصفحة) -->
+        <div class="video-card">
+          <div class="video-frame">
+            <!-- استبدلي VIDEO_ID_1 بمعرف فيديو اليوتيوب الخاص بك -->
+            <iframe
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              title="إعلان مشروب الطاقة VOLT"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <span class="video-tag">إعلان أكشن وخيال علمي</span>
+            <h3>إعلان مشروب الطاقة VOLT (30 ثانية)</h3>
+            <p>لقطة متواصلة تجمع بين المطاردة والمؤثرات البصرية والصوتية وتعليق صوتي ختامي.</p>
+          </div>
+        </div>
+
+        <!-- العمل الثاني (مثال فيديو MP4 مرفوع في مجلد videos) -->
+        <div class="video-card">
+          <div class="video-frame">
+            <!-- ضعي ملف الفيديو داخل مجلد videos واكتبي اسمه هنا -->
+            <video controls poster="">
+              <source src="videos/sample-ad.mp4" type="video/mp4">
+              متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+          </div>
+          <div class="video-info">
+            <span class="video-tag">إعلان منتجات تجارية</span>
+            <h3>إعلان ترويجي لمنتج بأسلوب سينمائي</h3>
+            <p>عرض بصري جذاب يبرز تفاصيل المنتج مع موسيقى ومؤثرات مونتاج احترافية.</p>
+          </div>
+        </div>
+
+        <!-- العمل الثالث -->
+        <div class="video-card">
+          <div class="video-frame">
+            <!-- استبدلي VIDEO_ID_2 بمعرف فيديو اليوتيوب الثاني -->
+            <iframe
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              title="قصة مصورة بالذكاء الاصطناعي"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <span class="video-tag">سرد قصصي وتحريك</span>
+            <h3>فيديو قصصي وإبداعي للسوشيال ميديا</h3>
+            <p>تصميم شخصيات متسقة بصرياً وتحريك المشاهد بأسلوب يناسب الريلز والمنصات.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الخدمات -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>خدماتنا الإبداعية</h2>
+        <p>حلول متكاملة لصناعة المحتوى المرئي والإعلاني</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🎬</div>
+          <h3>إعلانات بالذكاء الاصطناعي</h3>
+          <p>إنتاج مشاهد إعلانية مبتكرة وخارجة عن المألوف بتكلفة مناسبة وسرعة تنفيذ عالية.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">✂️</div>
+          <h3>مونتاج احترافي للريلز</h3>
+          <p>تجميع اللقطات، ضبط الألوان، إضافة المؤثرات الصوتية والنصوص الجذابة.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎙️</div>
+          <h3>تعليق صوتي عربي</h3>
+          <p>أداء صوتي معبّر يناسب طبيعة الإعلان التجاري أو السرد القصصي.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>تصميم شخصيات وهوية بصرية</h3>
+          <p>بناء شخصيات ثابتة الملامح والملابس لظهور احترافي متناسق في كل المشاهد.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل -->
+  <footer>
+    <div class="container">
+      <p style="font-weight: 800; font-size: 1.05rem;">جميع الحقوق محفوظة © 2026 - <span id="footerBrand">إبداع ستوديو</span></p>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       إعدادات التعديل السريع (عدّلي الأرقام والروابط من هنا بسهولة)
+       ======================================================== -->
+  <script>
+    const SITE_CONFIG = {
+      brandName: "إبداع ستوديو",
+      currency: "جنيه",
+      // اتركي رقم الواتساب فاضياً "" الآن، وعند شراء رقم الشغل اكتبيه بصيغة دولية مثل: "201012345678"
+      whatsappNumber: "",
+      // رابط بديل مؤقت (حسابك على خمسات أو مستقل أو قناتك على يوتيوب)
+      fallbackContactUrl: "https://khamsat.com",
+      fallbackContactText: "تواصل معنا عبر خمسات ↗"
+    };
+
+    // تطبيق اسم البراند وروابط التواصل
+    document.getElementById("brandNameDisplay").innerHTML = `${SITE_CONFIG.brandName} <span>AI Video</span>`;
+    document.getElementById("footerBrand").textContent = SITE_CONFIG.brandName;
+
+    const externalBtn = document.getElementById("externalProfileBtn");
+    const primaryBtn = document.getElementById("primaryActionBtn");
+
+    function updateContactMode() {
+      if (SITE_CONFIG.whatsappNumber.trim() !== "") {
+        externalBtn.style.display = "none";
+        primaryBtn.textContent = "💬 اطلب الباقة عبر واتساب مباشرة";
+      } else {
+        externalBtn.href = SITE_CONFIG.fallbackContactUrl;
+        externalBtn.textContent = SITE_CONFIG.fallbackContactText;
+      }
+    }
+    updateContactMode();
+
+    // منطق حاسبة الأسعار
+    const groups = ["durationChoices", "typeChoices", "voiceChoices", "qualityChoices"];
+
+    groups.forEach(groupId => {
+      const container = document.getElementById(groupId);
+      const buttons = container.querySelectorAll(".choice-btn");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          calculateTotal();
+        });
+      });
+    });
+
+    let currentSummaryForCopy = "";
+
+    function calculateTotal() {
+      let total = 0;
+      const selected = {};
+
+      groups.forEach(groupId => {
+        const activeBtn = document.querySelector(`#${groupId} .choice-btn.active`);
+        total += Number(activeBtn.dataset.price);
+        selected[groupId] = activeBtn.dataset.label;
+      });
+
+      document.getElementById("totalPrice").textContent = `${total} ${SITE_CONFIG.currency}`;
+
+      document.getElementById("summaryText").innerHTML = `
+        • المدة: ${selected.durationChoices}<br>
+        • النوع: ${selected.typeChoices}<br>
+        • الصوت: ${selected.voiceChoices}<br>
+        • الجودة: ${selected.qualityChoices}
+      `;
+
+      currentSummaryForCopy = `مرحباً ${SITE_CONFIG.brandName}، أرغب في طلب إعلان بالمواصفات التالية:\n- المدة: ${selected.durationChoices}\n- النوع: ${selected.typeChoices}\n- التعليق الصوتي: ${selected.voiceChoices}\n- الجودة: ${selected.qualityChoices}\n- السعر التقديري: ${total} ${SITE_CONFIG.currency}`;
+    }
+
+    calculateTotal();
+
+    // زر النسخ أو الإرسال عبر واتساب
+    primaryBtn.addEventListener("click", () => {
+      if (SITE_CONFIG.whatsappNumber.trim() !== "") {
+        const url = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(currentSummaryForCopy)}`;
+        window.open(url, "_blank");
+      } else {
+        navigator.clipboard.writeText(currentSummaryForCopy).then(() => {
+          const feedback = document.getElementById("copyFeedback");
+          feedback.style.display = "block";
+          setTimeout(() => { feedback.style.display = "none"; }, 4000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
